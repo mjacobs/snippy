@@ -3,8 +3,8 @@
 # Snippy — package the unpacked extension into a clean, store-ready zip.
 #
 # Stages ONLY the runtime files (an explicit allowlist) into a top-level
-# snippy/ folder, then zips it — so dev artifacts (.git, .claude, .kata.toml,
-# AGENTS.md, CHROMEWEBSTORE.md, build.sh itself, dist/) never ship.
+# snippy/ folder, then zips it — so dev artifacts (.git, .claude, AGENTS.md,
+# CHROMEWEBSTORE.md, build.sh itself, dist/) never ship.
 #
 # Allowlist (not denylist) on purpose: heading for the Web Store, you never
 # want to accidentally ship a stray key or dev file. Add a runtime asset here

@@ -1,8 +1,7 @@
 <!-- BEGIN WU -->
 ## wu work tracking
 
-wu is the shared work ledger. Run `wu prime` at session start. Keep existing
-`.kata.toml` bindings: wu reads them; they do not select the old tracker.
+wu is the shared work ledger. Run `wu prime` at session start.
 Use qualified refs (`project#abc4`) and set `--actor` or `WU_ACTOR` to identify
 writes. Native `--json` uses `{schema_version,data}`; a create result is
 `.data.id`, and show/list results are arrays in `.data`. `WU_FORMAT=kata`
