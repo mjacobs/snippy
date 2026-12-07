@@ -156,7 +156,7 @@ function saveTempViaNativeHost(dataUrl) {
     };
     const timer = setTimeout(() => finish({ timeout: true }), NATIVE_HOST_TIMEOUT_MS);
     try {
-      port = chrome.runtime.connectNative('io.kenn.snippy');
+      port = chrome.runtime.connectNative('xyz.m4tt.snippy');
       port.onMessage.addListener((response) => {
         if (!response || !response.ok) {
           finish({ fallback: true });

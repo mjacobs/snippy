@@ -19,6 +19,14 @@ Notable changes to Snippy. Versions follow `major.minor.patch`; the version in
 
 ### Changed
 
+- **Native helper renamed and installed for Helium.** The native-messaging
+  host is now `xyz.m4tt.snippy` (was `io.kenn.snippy`), and
+  `native/install-host.sh` registers it with Helium as well as Google Chrome,
+  for whichever of the two has a profile on the machine. It accepts several
+  extension IDs and removes the old `io.kenn.snippy` manifest. If you use
+  silent saves, re-run the installer after updating, or Quick Snip falls back
+  to the downloads folder.
+
 - **New look.** The editor is redrawn in violet and coral on a dark plum ground,
   with rounded tools and buttons. A scissor-beaked bird is the new toolbar icon
   and logo, and painted stickers sit on the AI Lens panel and the shortcuts card.

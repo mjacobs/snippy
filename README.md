@@ -92,7 +92,10 @@ quick snip. Installing the bundled native-messaging helper avoids that
 (Linux and macOS; Python 3 required): run
 `./native/install-host.sh <extension-id>` once (find your extension ID at
 chrome://extensions with Developer mode on, on the Snippy card), then reload
-the extension. The installer copies the helper to a stable per-user
+the extension. The installer registers the helper (host name
+`xyz.m4tt.snippy`) with every supported browser it finds, Helium and Google
+Chrome; pass several IDs if the browsers load Snippy from different places.
+It copies the helper to a stable per-user
 directory, so re-run it after upgrading Snippy to pick up helper changes. Quick snips then write straight to `$XDG_RUNTIME_DIR/snippy`
 (or `/tmp/snippy-<uid>` if `$XDG_RUNTIME_DIR` isn't set) with no chooser,
 regardless of that Chrome setting. The OS handles cleanup of that directory
