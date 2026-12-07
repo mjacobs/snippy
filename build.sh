@@ -44,6 +44,8 @@ FILES=(
   editor-state.mjs
   editor-text.mjs
   editor-toast.mjs
+  editor-upload.mjs
+  upload-api.mjs
   editor.css
   LICENSE
   README.md

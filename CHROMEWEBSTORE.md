@@ -62,8 +62,12 @@ a custom prompt), the current image is sent directly from your browser to
 Google's Gemini API — or to your own Google Cloud Vertex AI endpoint — using the
 API key you supply, so Google can analyze it. Snippy never proxies this through
 its own servers. Your key is stored locally and sent to Google to authenticate
-only the AI requests you choose to make. If you never configure AI Lens, Snippy
-makes no external network requests at all.
+only the AI requests you choose to make.
+
+The optional Upload button is the other exception: once you enter your own
+XBackBone server and token, clicking Upload sends the annotated image directly
+from your browser to that server and copies the link. If you configure neither
+AI Lens nor Upload, Snippy makes no external network requests at all.
 
 **Category** Productivity
 
@@ -111,6 +115,7 @@ a made-up string, present so the blur tool has something to redact.
 | `downloads` | permissions | Used for Save + Path, Quick Snip's fallback saves in Downloads/snippy.tmp, looking up completed download paths for clipboard copying, and cleaning up expired Snippy-created temporary files. The plain Download JPEG button uses a standard browser download without this API. |
 | `nativeMessaging` | permissions | Used only by the optional Quick Snip helper: if the user installed the local companion (from the GitHub repo), captures are handed to it for silent saves to a per-user temp directory. Without it, the extension falls back to the downloads API. No other native communication. |
 | `offscreen` | permissions | An offscreen document (CLIPBOARD reason) lets the service worker write the saved screenshot's file path to the clipboard without routing it through page content scripts, so page scripts never see local filesystem paths. It performs no other work. |
+| `https://*/*`, `http://localhost/*`, `http://127.0.0.1/*` | optional_host_permissions | Requested at runtime, one host at a time, only when the user saves the address of their own XBackBone server for the optional Upload button. Snippy requests exactly that host and removes the grant when the user clears or changes the setting. Never granted at install. |
 | `https://*.googleapis.com/*` | host_permissions | Used exclusively by the optional, user-configured AI Lens: screenshots go directly to Google's Gemini API (generativelanguage.googleapis.com) or the user's own Vertex AI endpoint (region-specific `*-aiplatform` hosts — hence the wildcard) with the user's own API key. If AI Lens is never configured, the extension makes no network requests at all. |
 
 **Remote code:** answer **No**. All JS and fonts ship inside the package; there
@@ -136,12 +141,17 @@ stores nothing. Where each kind of data lives:
 - **AI Lens credentials and preferences** are stored in
   `chrome.storage.local`. The credential is sent to Google only to
   authenticate an AI request initiated by the user.
+- **Upload settings** (server URL and token) are stored in
+  `chrome.storage.local`. The annotated image and token go to the user's own
+  XBackBone server only when the user clicks Upload; the source URL does not.
 
 **Does the extension transmit user data to a third party?** Yes, conditionally.
 When the user invokes the optional **AI Lens**, the current screenshot is sent
 from the user's browser directly to Google (Gemini API or the user's own Vertex
-AI endpoint), using the user's own API key. This is disclosed to the user in the
-listing and in `PRIVACY.md`.
+AI endpoint), using the user's own API key. When the user clicks the optional
+**Upload** button, the annotated image and upload token go directly to the
+XBackBone server the user configured. Both are disclosed in the listing and in
+`PRIVACY.md`.
 
 **Store "Data Use" form guidance:** Check these three data-type boxes:
 
@@ -158,8 +168,9 @@ developer receives none of it. Google requires disclosure of
 too. Do not certify "does not transmit user data" while AI Lens ships.
 
 Keep **remote code = No**, the three form certification boxes checked, and
-the existing privacy-policy URL below. Numbered callouts and the compact
-toolbar add no new permissions or data transmission.
+the existing privacy-policy URL below. Upload adds optional host permissions
+and a second, user-initiated transmission (to the user's own server); the
+"Website content" and "Authentication information" boxes already cover it.
 
 ### Data Use Certification
 
@@ -170,9 +181,9 @@ toolbar add no new permissions or data transmission.
 - [x] I do not use or transfer user data to determine creditworthiness or for
       lending purposes.
 
-The only third-party transmission is the AI Lens screenshot and authentication
-credential → Google, sent directly by the browser at the user's explicit
-request.
+The only transmissions are the AI Lens screenshot and credential → Google, and
+the Upload screenshot and token → the user's own XBackBone server, each sent
+directly by the browser at the user's explicit request.
 
 ## Privacy Policy
 

@@ -25,7 +25,8 @@ own Google Gemini key.
 - **Export** — copy the annotated result straight to your clipboard, or download a high-quality JPEG (white-matted so nothing goes transparent).
 - **Quick Snip for terminal agents** — press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd> (<kbd>⌘</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd> on Mac) and drag: the region is saved to a temp file and its absolute path lands on your clipboard, ready to paste into Claude Code or any CLI. No editor tab; temp files become eligible for cleanup after ~24 hours and are removed at a later quick snip or browser startup. With the optional [native helper](#silent-saves-optional-native-helper) files go to a per-user temp dir; otherwise to `Downloads/snippy.tmp/`.
 - **AI Lens (optional)** — bring your own Google Gemini or Vertex AI key to read text (OCR), explain a screenshot, translate it, or turn a table into Markdown. See [AI Lens](#ai-lens-optional).
-- **Private by default** — nothing leaves your device unless you explicitly use AI Lens. See [PRIVACY.md](PRIVACY.md).
+- **Upload to your own XBackBone (optional)** — one click uploads the annotated screenshot to a self-hosted [XBackBone](https://github.com/SergiX44/XBackBone) instance and copies the link. See [Upload](#upload-to-xbackbone-optional).
+- **Private by default** — nothing leaves your device unless you explicitly use AI Lens or Upload. See [PRIVACY.md](PRIVACY.md).
 - **Free & open source** — MIT-licensed and non-commercial: no ads, no accounts, no paid tiers. The whole extension is this repo.
 
 ## Install
@@ -118,11 +119,36 @@ your images.
 The model defaults to `gemini-2.5-flash` and is editable. Your key is stored in
 `chrome.storage.local`; **Reset Key** clears it.
 
+## Upload to XBackBone (optional)
+
+Upload is off until you point it at your own
+[XBackBone](https://github.com/SergiX44/XBackBone) 3.x instance.
+
+1. In XBackBone, open your profile and copy the upload token (click **Update**
+   to generate one if the field is empty).
+2. In the Snippy editor, open the **Upload** card in the right sidebar, enter
+   the instance URL (for example `https://xbackbone.example.com`) and the
+   token, then click **Save Upload Settings**. Chrome asks once for permission
+   to reach that host.
+3. Click the cloud button in the header. Snippy uploads the annotated PNG and
+   copies the link to your clipboard; the link also appears in the card.
+
+The URL must be `https://`; `http://` works only for `localhost` and
+`127.0.0.1`. The uploaded PNG does not carry the captured page's URL. **Clear**
+forgets the URL and token and hands the host permission back.
+
+Internally the upload is described by a small spec modelled on ShareX's
+`.sxcu` custom-uploader format (request URL, file field name, extra form
+arguments, a `{json:url}` link template), so other ShareX-compatible hosts can
+be added later without touching the upload code.
+
 ## Privacy
 
 Captures and settings use your browser's local storage; annotations exist only
 in the open editor tab. When you click an AI Lens action, the annotated image
-and your authentication key go directly to Google. Exported images also include
+and your authentication key go directly to Google. When you click Upload, the
+annotated image and your upload token go directly to the XBackBone instance you
+configured. Exported images also include
 the captured page's URL as metadata. Full details in [PRIVACY.md](PRIVACY.md).
 
 ## Permissions
@@ -134,7 +160,8 @@ the captured page's URL as metadata. Full details in [PRIVACY.md](PRIVACY.md).
 | `storage` | Hold the captured image, preferences, and (optionally) your AI key locally. |
 
 The host permission `https://*.googleapis.com/*` is used only by the optional
-AI Lens. See [PRIVACY.md](PRIVACY.md) for the full permission list.
+AI Lens. Upload asks at runtime for access to the one host you configure (an
+optional host permission) and releases it when you clear or change the setting. See [PRIVACY.md](PRIVACY.md) for the full permission list.
 
 ## Development
 
@@ -166,6 +193,7 @@ point; everything else it needs it imports.
 | `editor-history.mjs` | Undo / Redo / Clear |
 | `editor-export.mjs` | Copy to clipboard, save JPEG, save + copy path |
 | `editor-ai-lens.mjs` | AI Lens panel (Gemini AI Studio / Vertex AI) |
+| `editor-upload.mjs` | Upload button and settings card (XBackBone) |
 | `editor-toast.mjs` / `editor-sidebar.mjs` | Status messages; sidebar resize |
 | `editor-shapes.mjs` | Hit-testing, bounding boxes, reshape handles (pure) |
 | `editor-number.mjs` | Numbered marker creation, circle sizing, contrasting label colors (pure) |
@@ -173,6 +201,7 @@ point; everything else it needs it imports.
 | `editor-behavior.mjs` | Tool/interaction predicates, plus a couple of DOM/storage helpers (dependency-injected, easy to test) |
 | `editor-metadata.mjs` | Source-URL sanitizing, JPEG XMP / PNG iTXt (pure) |
 | `ai-lens-api.mjs` | Gemini request/response shaping (pure) |
+| `upload-api.mjs` | Upload endpoint validation, ShareX-style uploader spec, request/response shaping (pure) |
 | `capture-workflow.mjs` | Handing a capture from the worker to the editor via injected storage/tabs (dependency-injected, easy to test) |
 
 ### Checks

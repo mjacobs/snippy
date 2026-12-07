@@ -1256,3 +1256,63 @@ button {
   from { box-shadow: 0 0 4px rgba(16, 185, 129, 0.4); }
   to { box-shadow: 0 0 12px rgba(16, 185, 129, 0.8); }
 }
+
+/* Upload settings card: a collapsible group that sits above the help card. */
+/* Spacing uses margins, not flex gap: a <details> lays out its content in an
+   internal slot, so gap does not reliably reach the children. */
+.upload-card {
+  margin-top: auto;
+}
+
+.upload-card[open] > * + * {
+  margin-top: 16px;
+}
+
+.upload-card[open] > .upload-summary + * {
+  margin-top: 12px;
+}
+
+.upload-card .ai-key-input-container {
+  gap: 8px;
+}
+
+.upload-card[open] > #btn-upload-save {
+  margin-top: 20px;
+}
+
+.upload-card[open] > .upload-status-row {
+  margin-top: 12px;
+}
+
+.upload-card + .help-card {
+  margin-top: 0;
+}
+
+.upload-summary {
+  cursor: pointer;
+  margin-bottom: 0;
+}
+
+.upload-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Long instance URLs wrap instead of widening the sidebar. */
+.upload-status-row .ai-status-text,
+.upload-card input {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.upload-last-link {
+  font-size: 11px;
+  color: var(--accent-soft);
+  word-break: break-all;
+}
+
+#btn-upload.is-configured {
+  color: var(--accent-soft);
+}

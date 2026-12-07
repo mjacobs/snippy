@@ -5,6 +5,18 @@ Notable changes to Snippy. Versions follow `major.minor.patch`; the version in
 
 ## Unreleased
 
+### Added
+
+- **Upload to XBackBone.** A cloud button in the header uploads the annotated
+  screenshot as a PNG to your own XBackBone 3.x instance and copies the link.
+  Set the instance URL and upload token in the new Upload card in the sidebar;
+  until you do, the button opens that card. Snippy asks for permission to reach
+  that one host when you save, and gives it back when you clear or change the
+  setting. The URL must be `https://` (`http://` only for `localhost` and
+  `127.0.0.1`), and the uploaded image does not carry the source page URL. The
+  uploader is described by a ShareX-style spec so ShareX custom uploaders can
+  be supported later.
+
 ### Changed
 
 - **New look.** The editor is redrawn in violet and coral on a dark plum ground,

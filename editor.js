@@ -10,6 +10,7 @@ import { createNumberMarker } from './editor-number.mjs';
 import { createPropertyPanel } from './editor-panel.mjs';
 import { createTextEditor } from './editor-text.mjs';
 import { initSidebarResize } from './editor-sidebar.mjs';
+import { createUpload } from './editor-upload.mjs';
 import { createEditorState } from './editor-state.mjs';
 import { createTextEditHint, createToast } from './editor-toast.mjs';
 import {
@@ -559,12 +560,17 @@ document.addEventListener('DOMContentLoaded', async () => {
   // Copy / Save / Save+Path live in editor-export.mjs. They need to redraw
   // without the selection outline before snapshotting the canvas, so they
   // take drawEverything.
-  createExport({ canvas, state, drawEverything, showToast, commitActiveText });
+  const { withSelectionSuppressed } =
+    createExport({ canvas, state, drawEverything, showToast, commitActiveText });
 
   // AI Lens side panel (Gemini AI Studio / Vertex AI). It owns its own
   // elements and credentials; all it needs from here is the canvas to
   // photograph and a way to close any open text edit first.
   createAiLens({ canvas, state, showToast, commitActiveText });
+
+  // Upload to the user's own XBackBone (editor-upload.mjs). The header
+  // button uploads and copies the link; the sidebar card holds its settings.
+  createUpload({ canvas, state, showToast, commitActiveText, withSelectionSuppressed });
 
   // ==========================================
   // Keyboard Shortcuts

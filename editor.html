@@ -57,6 +57,15 @@
         </svg>
       </button>
 
+      <!-- Upload to the user's own XBackBone and copy the link -->
+      <button id="btn-upload" class="btn-icon" title="Upload — set up your XBackBone instance first">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 16l-4-4-4 4" />
+          <path d="M12 12v9" />
+          <path d="M20.4 18.4A5 5 0 0 0 18 9h-1.3A8 8 0 1 0 4 16.3" />
+        </svg>
+      </button>
+
       <div class="divider"></div>
 
       <!-- Save: copy image / download -->
@@ -463,6 +472,32 @@
 
         </div>
       </div>
+
+      <!-- Upload settings: instance URL + token for the header's Upload button -->
+      <details id="upload-settings" class="property-group upload-card">
+        <summary class="section-title upload-summary">Upload</summary>
+        <p class="ai-panel-desc">Upload the annotated screenshot to your own XBackBone and copy its link. Find the token on your XBackBone profile page.</p>
+
+        <div class="ai-key-input-container">
+          <label for="upload-endpoint-input" class="field-label">XBackBone URL</label>
+          <input type="url" id="upload-endpoint-input" class="text-input" placeholder="https://xbackbone.example.com" autocomplete="off">
+        </div>
+
+        <div class="ai-key-input-container">
+          <label for="upload-token-input" class="field-label">Upload Token</label>
+          <input type="password" id="upload-token-input" class="text-input" placeholder="Paste token (blank keeps the saved one)" autocomplete="off">
+        </div>
+
+        <button id="btn-upload-save" class="btn-primary btn-full">
+          <span>Save Upload Settings</span>
+        </button>
+
+        <div class="upload-status-row">
+          <span id="upload-status-text" class="ai-status-text">Not configured.</span>
+          <button id="btn-upload-clear" class="btn-small-link hidden" title="Forget the upload URL and token">Clear</button>
+        </div>
+        <a id="upload-last-link" class="upload-last-link hidden" href="#" target="_blank" rel="noopener noreferrer"></a>
+      </details>
 
       <!-- Help Guidelines -->
       <div class="property-group help-card">

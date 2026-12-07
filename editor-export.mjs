@@ -254,4 +254,6 @@ export function createExport({ canvas, state, drawEverything, showToast, commitA
       }
     );
   });
+
+  return { withSelectionSuppressed };
 }
