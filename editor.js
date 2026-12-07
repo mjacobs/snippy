@@ -40,6 +40,16 @@ document.addEventListener('DOMContentLoaded', async () => {
   // capture load below can toast before the rest of this function body runs
   // (everything after the first `await` is deferred).
   const showToast = createToast(document.getElementById('toast'));
+
+  // Opened with nothing to load (from the toolbar menu, or after the capture
+  // was consumed): show the empty state in place of a blank 0 × 0 canvas.
+  function showEmptyState() {
+    document.getElementById('canvas-wrapper').classList.add('hidden');
+    const empty = document.getElementById('empty-state');
+    // The manifest's suggested shortcut is Command+Shift+S on macOS.
+    if (/Mac/.test(navigator.platform)) empty.querySelector('.key').textContent = '⌘';
+    empty.classList.remove('hidden');
+  }
   const maybeShowTextEditHint = createTextEditHint(showToast);
 
   // Canvas context
@@ -112,7 +122,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       };
       state.bgImage.src = capture.dataUrl;
     } else {
-      showToast('No screenshot found. Draw a crop box on a webpage first!');
+      showEmptyState();
     }
   } catch (err) {
     console.error('Failed to load active screenshot:', err);

@@ -83,20 +83,22 @@ annotate them in the built-in editor, and export as JPEG.
 
 ### Screenshot Notes
 
-- **Screenshot 1:** Active selection with the semi-transparent black overlay,
-  white-dashed crop border, live `1028 × 353 px` size badge, and the instruction
-  pill at top center.
-- **Screenshot 2:** The glassmorphic Snippy Editor holding an annotated crop —
-  red arrow, red text caption, red rectangle, and a pixelated blur redacting an
-  API key — with the Color / My Colors / Line Weight panel showing.
+- **Screenshot 1:** Active selection with the semi-transparent overlay, the
+  white dashed crop border, the live `1014 × 464 px` size label in violet, and
+  the instruction banner at top center.
+- **Screenshot 2:** The editor holding that crop, annotated with a red box, a
+  red arrow, a blur over the API key and three numbered callouts.
+- **Small promo tile:** the bird icon, the name and "Capture. Annotate. Done."
+  beside a cropped chart with its size label. Its source is
+  `store-assets/promo-tile-small.html`.
 
-Both screenshots are genuine renders of the shipping extension (v1.1.2; the
-editor is visually unchanged since), captured
-by loading the unpacked extension into Chromium at a 1280×800 viewport and
-driving the real capture and editor flows. The page being captured is a
-purpose-built fictional analytics dashboard ("Meridian"), so the listing carries
-no third-party branding and no personal data. The API key in the shot is a
-made-up string, present so the blur tool has something to redact.
+All three are genuine renders of the extension, captured by
+`node tools/store-shots/capture.mjs`. It builds the extension, loads it into
+headless Chrome at a 1280×800 viewport, and drives the real capture and editor
+flows with mouse input. The page being captured is a purpose-built fictional
+analytics dashboard ("Meridian", `tools/store-shots/demo.html`), so the listing
+carries no third-party branding and no personal data. The API key in the shot is
+a made-up string, present so the blur tool has something to redact.
 
 ## Permissions Justification
 

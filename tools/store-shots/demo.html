@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Meridian — Overview</title>
+<!-- A fictional dashboard served locally for the store screenshots (tools/store-shots). -->
+<style>
+  body { margin: 0; font: 14px/1.45 system-ui, sans-serif; color: #1d2433; background: #f5f6fa; display: grid; grid-template-columns: 210px 1fr; min-height: 100vh; }
+  nav { background: #fff; border-right: 1px solid #e6e8ef; padding: 20px 16px; }
+  nav b { display: flex; gap: 8px; align-items: center; font-size: 15px; margin-bottom: 26px; }
+  nav b i { width: 22px; height: 22px; border-radius: 6px; background: linear-gradient(135deg, #0ea5e9, #2563eb); display: inline-block; }
+  nav a { display: block; color: #4b5468; text-decoration: none; padding: 7px 10px; border-radius: 6px; margin: 2px 0; }
+  nav a.on { background: #eef3ff; color: #2156d9; font-weight: 600; }
+  nav small { display: block; color: #9aa1b2; text-transform: uppercase; letter-spacing: .06em; font-size: 10.5px; margin: 22px 10px 6px; }
+  main { padding: 24px 30px; }
+  h1 { font-size: 20px; margin: 0 0 4px; } .sub { color: #7a8295; margin: 0 0 20px; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 16px; }
+  .card { background: #fff; border: 1px solid #e6e8ef; border-radius: 10px; padding: 16px 18px; }
+  .kpi small { color: #8a91a3; text-transform: uppercase; font-size: 10.5px; letter-spacing: .05em; }
+  .kpi div { font-size: 26px; font-weight: 650; margin: 4px 0 2px; } .up { color: #12a150; font-size: 12px; } .down { color: #d92d20; font-size: 12px; }
+  .row2 { display: grid; grid-template-columns: 1.6fr 1fr; gap: 14px; margin-bottom: 16px; }
+  .bars { display: flex; align-items: flex-end; gap: 10px; height: 190px; padding-top: 14px; }
+  .bars span { flex: 1; background: linear-gradient(#6d8cf5, #4065e8); border-radius: 5px 5px 0 0; }
+  .bars span:nth-child(-n+5) { background: #c9d4fb; }
+  .axis { display: flex; gap: 10px; color: #9aa1b2; font-size: 11px; margin-top: 6px; } .axis span { flex: 1; text-align: center; }
+  table { width: 100%; border-collapse: collapse; } th { text-align: left; color: #9aa1b2; font-size: 10.5px; text-transform: uppercase; letter-spacing: .05em; padding: 6px 0; }
+  td { padding: 8px 0; border-top: 1px solid #f0f1f5; } td:last-child, th:last-child { text-align: right; }
+  .pill { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: #e7f7ee; color: #12803f; } .pill.w { background: #fff4e0; color: #b25e00; }
+  .key { font-family: ui-monospace, monospace; background: #f5f6fa; border: 1px solid #e6e8ef; border-radius: 6px; padding: 8px 10px; margin-top: 12px; color: #4b5468; }
+  h2 { font-size: 14px; margin: 0; } .hint { color: #8a91a3; font-size: 12px; margin: 2px 0 0; }
+</style>
+</head>
+<body>
+<nav>
+  <b><i></i>Meridian</b>
+  <small>Workspace</small>
+  <a class="on" href="#">Overview</a><a href="#">Reports</a><a href="#">Audiences</a><a href="#">Funnels</a>
+  <small>Settings</small>
+  <a href="#">Integrations</a><a href="#">API access</a><a href="#">Billing</a>
+</nav>
+<main>
+  <h1>Overview</h1>
+  <p class="sub">Last 30 days · all channels</p>
+  <div class="kpis">
+    <div class="card kpi"><small>Active users</small><div>48,219</div><span class="up">▲ 12.4% vs. prior</span></div>
+    <div class="card kpi"><small>Sessions</small><div>126,904</div><span class="up">▲ 8.1% vs. prior</span></div>
+    <div class="card kpi"><small>Avg. duration</small><div>4m 38s</div><span class="down">▼ 2.0% vs. prior</span></div>
+    <div class="card kpi"><small>Conversion</small><div>3.92%</div><span class="up">▲ 0.6 pts</span></div>
+  </div>
+  <div class="row2">
+    <div class="card"><h2>Weekly active users</h2><p class="hint">Rolling 12 weeks</p>
+      <div class="bars"><span style="height:32%"></span><span style="height:38%"></span><span style="height:36%"></span><span style="height:44%"></span><span style="height:42%"></span><span style="height:51%"></span><span style="height:55%"></span><span style="height:62%"></span><span style="height:66%"></span><span style="height:71%"></span><span style="height:86%"></span><span style="height:97%"></span></div>
+      <div class="axis"><span>W1</span><span>W2</span><span>W3</span><span>W4</span><span>W5</span><span>W6</span><span>W7</span><span>W8</span><span>W9</span><span>W10</span><span>W11</span><span>W12</span></div>
+    </div>
+    <div class="card"><h2>Top channels</h2><p class="hint">Sessions by source</p>
+      <table><tr><th>Source</th><th>Status</th><th>Sessions</th></tr>
+      <tr><td>Organic search</td><td><span class="pill">Healthy</span></td><td>52,410</td></tr>
+      <tr><td>Direct</td><td><span class="pill">Healthy</span></td><td>31,077</td></tr>
+      <tr><td>Referral</td><td><span class="pill w">Watch</span></td><td>18,642</td></tr>
+      <tr><td>Email</td><td><span class="pill">Healthy</span></td><td>14,905</td></tr></table>
+      <div class="key">mrd_demo_7Qv2Xh4nR8tLpA3ZmWc1KdYf</div>
+    </div>
+  </div>
+  <div class="card"><h2>Recent events</h2><p class="hint">Live stream · last 15 minutes</p>
+    <table><tr><th>Event</th><th>Property</th><th>Count</th></tr>
+    <tr><td>checkout_completed</td><td>Storefront EU</td><td>312</td></tr>
+    <tr><td>signup_started</td><td>Marketing site</td><td>1,048</td></tr></table>
+  </div>
+</main>
+</body>
+</html>

@@ -14,20 +14,7 @@
   <header class="editor-header">
     <div class="header-left">
       <div class="logo">
-        <svg class="logo-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect width="24" height="24" rx="6" fill="url(#logo-grad)"/>
-          <path d="M7 9V6C7 5.44772 7.44772 5 8 6V6" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
-          <path d="M5 8H8" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
-          <path d="M17 15V18C17 18.5523 16.5523 19 16 19H15" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
-          <path d="M19 16H16" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
-          <circle cx="12" cy="12" r="2.5" stroke="white" stroke-width="1.5"/>
-          <defs>
-            <linearGradient id="logo-grad" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#4f46e5"/>
-              <stop offset="1" stop-color="#7c3aed"/>
-            </linearGradient>
-          </defs>
-        </svg>
+        <img class="logo-icon" src="art/brand.webp" width="30" height="30" alt="">
         <span class="logo-text">Snippy</span>
         <span class="logo-badge">Editor</span>
       </div>
@@ -199,6 +186,12 @@
       <div id="canvas-wrapper" class="canvas-container-wrapper">
         <canvas id="editor-canvas"></canvas>
       </div>
+      <!-- Shown by editor.js when the editor opens with no capture to load. -->
+      <div id="empty-state" class="empty-state hidden">
+        <img class="empty-art" src="art/no-capture.webp" alt="">
+        <p class="empty-title">Nothing captured yet</p>
+        <p class="empty-text">Press <span class="key">Ctrl</span> <span class="key">Shift</span> <span class="key">S</span> on any page and drag to select.</p>
+      </div>
     </section>
     
     <!-- Resize Handle -->
@@ -342,6 +335,7 @@
         
         <!-- Welcome / Locked state (Shown if NO Key, but setup is collapsed) -->
         <div id="ai-locked-state" class="ai-sub-panel">
+          <img class="ai-locked-art" src="art/ai-locked.webp" alt="">
           <p class="ai-panel-desc" style="margin-bottom: 16px;">Transform screenshots with instant AI text extraction, translation, code explanations, and table formatting.</p>
           <button id="btn-unlock-ai" class="btn-primary btn-full">
             <span>Configure AI Model</span>

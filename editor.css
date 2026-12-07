@@ -1,15 +1,21 @@
 /* Snippy Editor CSS Design System */
 
+/* "Snip": violet and coral like the scissor-beaked bird in the art, on a dark
+   plum ground so captured pages stand out. Shapes are rounded and the primary
+   controls sit on a chunky violet shadow, like the stickers. */
 :root {
-  --bg-darker: #0b0b0f;
-  --bg-dark: #121216;
-  --bg-sidebar: #18181c;
-  --border-light: rgba(255, 255, 255, 0.08);
-  --border-active: #4f46e5;
-  --text-main: #f3f4f6;
-  --text-muted: #9ca3af;
-  --accent-primary: #4f46e5;
-  --accent-secondary: #7c3aed;
+  --bg-darker: #0d0a15;
+  --bg-dark: #14101e;
+  --bg-sidebar: #1a1526;
+  --border-light: rgba(196, 170, 255, 0.1);
+  --border-active: #8b5cf6;
+  --text-main: #f4f1fb;
+  --text-muted: #a99fc2;
+  --accent-primary: #7c3aed;
+  --accent-secondary: #a855f7;
+  --accent-soft: #ddd0ff;
+  --coral: #fb7a3c;
+  --press-shadow: #4c1d95;
   --danger: #ef4444;
   --success: #10b981;
 }
@@ -56,27 +62,29 @@ body.snippy-editor-body {
 }
 
 .logo-icon {
-  filter: drop-shadow(0 2px 8px rgba(79, 70, 229, 0.4));
+  width: 30px;
+  height: 30px;
+  filter: drop-shadow(0 2px 8px rgba(124, 58, 237, 0.45));
 }
 
 .logo-text {
   font-family: 'Outfit', sans-serif;
   font-weight: 700;
-  font-size: 20px;
+  font-size: 22px;
   letter-spacing: -0.02em;
-  background: linear-gradient(135deg, #a5b4fc, #c084fc);
+  background: linear-gradient(135deg, #c4b5fd, #fdba8c);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .logo-badge {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid var(--border-light);
-  color: var(--text-muted);
+  background: rgba(251, 122, 60, 0.14);
+  border: 1px solid rgba(251, 122, 60, 0.35);
+  color: #fdba8c;
   font-size: 11px;
   font-weight: 600;
-  padding: 2px 6px;
-  border-radius: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
@@ -175,7 +183,7 @@ aside.right-properties {
 }
 
 .section-title {
-  color: var(--text-muted);
+  color: #b9a3ff;
   font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
@@ -194,7 +202,7 @@ aside.right-properties {
   background-color: rgba(255, 255, 255, 0.03);
   border: 1px solid var(--border-light);
   color: var(--text-muted);
-  border-radius: 10px;
+  border-radius: 14px;
   padding: 7px 10px;
   display: flex;
   flex-direction: row;
@@ -258,10 +266,10 @@ aside.right-properties {
 }
 
 .tool-btn.active {
-  background: rgba(79, 70, 229, 0.15);
-  color: #a5b4fc;
+  background: rgba(124, 58, 237, 0.22);
+  color: var(--accent-soft);
   border-color: var(--border-active);
-  box-shadow: inset 0 0 10px rgba(79, 70, 229, 0.1);
+  box-shadow: 0 3px 0 var(--press-shadow);
 }
 
 .tool-label {
@@ -272,7 +280,10 @@ aside.right-properties {
 /* Canvas Viewer Panel */
 .canvas-viewer {
   flex: 1;
-  background-color: var(--bg-darker);
+  background:
+    radial-gradient(circle at 18% 12%, rgba(168, 85, 247, 0.12) 0, transparent 38%),
+    radial-gradient(circle at 85% 85%, rgba(251, 122, 60, 0.08) 0, transparent 40%),
+    var(--bg-darker);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -292,7 +303,7 @@ aside.right-properties {
     linear-gradient(-45deg, transparent 75%, #16161a 75%);
   background-size: 20px 20px;
   background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
-  border-radius: 8px;
+  border-radius: 14px;
   padding: 4px;
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
   border: 1px solid rgba(255, 255, 255, 0.04);
@@ -526,7 +537,7 @@ aside.right-properties {
 
 .stroke-btn.active {
   border-color: var(--border-active);
-  background-color: rgba(79, 70, 229, 0.1);
+  background-color: rgba(124, 58, 237, 0.18);
   color: var(--text-main);
 }
 
@@ -674,8 +685,8 @@ input:checked + .slider:before {
 
 .font-size-btn.active {
   border-color: var(--border-active);
-  background-color: rgba(79, 70, 229, 0.15);
-  color: #a5b4fc;
+  background-color: rgba(124, 58, 237, 0.15);
+  color: var(--accent-soft);
 }
 
 /* Custom numeric font-size input */
@@ -702,7 +713,7 @@ input:checked + .slider:before {
 .font-size-input:focus {
   outline: none;
   border-color: var(--border-active);
-  background-color: rgba(79, 70, 229, 0.12);
+  background-color: rgba(124, 58, 237, 0.12);
 }
 
 .font-size-unit {
@@ -793,16 +804,18 @@ button {
   padding: 10px 20px;
   height: 42px;
   font-weight: 600;
-  box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35);
+  border-radius: 999px;
+  box-shadow: 0 4px 0 var(--press-shadow);
 }
 
 .btn-primary:hover {
   transform: translateY(-1px);
-  box-shadow: 0 6px 20px rgba(79, 70, 229, 0.45);
+  box-shadow: 0 5px 0 var(--press-shadow), 0 10px 24px rgba(124, 58, 237, 0.35);
 }
 
 .btn-primary:active {
-  transform: translateY(0);
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--press-shadow);
 }
 
 /* Header action buttons are icon-only; their labels live in title tooltips.
@@ -826,6 +839,46 @@ button {
 .help-card {
   margin-top: auto;
   border-color: rgba(255, 255, 255, 0.05);
+}
+
+/* Painted spot art for the locked AI Lens panel. */
+.ai-locked-art {
+  display: block;
+  width: 120px;
+  height: auto;
+  margin: 0 auto 12px;
+}
+
+/* Empty editor: nothing captured to load. */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  max-width: 360px;
+  padding: 32px 28px;
+  text-align: center;
+  border: 2px dashed rgba(196, 170, 255, 0.22);
+  border-radius: 24px;
+}
+
+.empty-art {
+  width: 200px;
+  height: auto;
+  margin-bottom: 6px;
+}
+
+.empty-title {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--text-main);
+}
+
+.empty-text {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--text-muted);
 }
 
 .help-shortcuts {
@@ -979,7 +1032,7 @@ button {
 }
 
 .ai-key-link:hover {
-  color: #a5b4fc;
+  color: var(--accent-soft);
 }
 
 /* Active State Styles */
@@ -1049,9 +1102,9 @@ button {
 }
 
 .ai-action-btn:hover {
-  background-color: rgba(79, 70, 229, 0.08);
-  color: #a5b4fc;
-  border-color: rgba(79, 70, 229, 0.4);
+  background-color: rgba(124, 58, 237, 0.08);
+  color: var(--accent-soft);
+  border-color: rgba(124, 58, 237, 0.4);
   transform: translateY(-1px);
 }
 

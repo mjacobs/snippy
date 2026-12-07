@@ -50,6 +50,7 @@ FILES=(
   PRIVACY.md
 )
 DIRS=(
+  art
   fonts
   icons
   native

@@ -3,6 +3,18 @@
 Notable changes to Snippy. Versions follow `major.minor.patch`; the version in
 `manifest.json` is the source of truth.
 
+## Unreleased
+
+### Changed
+
+- **New look.** The editor is redrawn in violet and coral on a dark plum ground,
+  with rounded tools and buttons. A scissor-beaked bird is the new toolbar icon
+  and logo, and painted stickers sit on the AI Lens panel and the shortcuts card.
+- **Empty editor.** Opening the editor with nothing captured now shows "Nothing
+  captured yet" and how to capture, in place of a "No screenshot found" toast.
+- The selection size label on the page is violet, and the overlay banner's
+  pulse is coral.
+
 ## 1.1.6 — 2026-10-20
 
 ### Added

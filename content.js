@@ -184,7 +184,7 @@
       if (labelX + textWidth + 16 > width) labelX = width - textWidth - 24;
 
       // Draw background label badge
-      ctx.fillStyle = 'rgba(24, 24, 27, 0.9)';
+      ctx.fillStyle = 'rgba(124, 58, 237, 0.95)';
       ctx.beginPath();
       // Draw rounded rect
       const rx = labelX;

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Snippy — small promo tile</title>
+    <!--
+      Source for store-assets/promo-tile-small.png (440x280, Chrome Web Store
+      small promo tile). Re-render it with:
+
+        node tools/store-shots/capture.mjs --only=promo
+
+      Same layout as the earlier tile, redrawn in the editor's "Snip" palette
+      with the bird icon: violet and coral on dark plum.
+    -->
+    <style>
+      @font-face {
+        font-family: 'Outfit';
+        font-weight: 700;
+        src: url('../fonts/outfit-latin-700.woff2') format('woff2');
+      }
+      @font-face {
+        font-family: 'Inter';
+        font-weight: 100 900;
+        src: url('../fonts/inter-latin-var.woff2') format('woff2');
+      }
+      html,
+      body {
+        margin: 0;
+      }
+      body {
+        width: 440px;
+        height: 280px;
+        overflow: hidden;
+        color: #f4f1fb;
+        font-family: 'Inter', system-ui, sans-serif;
+        background:
+          radial-gradient(circle at 12% 10%, rgba(168, 85, 247, 0.28) 0, transparent 45%),
+          radial-gradient(circle at 92% 95%, rgba(251, 122, 60, 0.18) 0, transparent 45%),
+          linear-gradient(rgba(196, 170, 255, 0.05) 1px, transparent 1px) 0 0 / 22px 22px,
+          linear-gradient(90deg, rgba(196, 170, 255, 0.05) 1px, transparent 1px) 0 0 / 22px 22px,
+          #0d0a15;
+      }
+      .brand {
+        position: absolute;
+        left: 30px;
+        top: 92px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .brand img {
+        width: 56px;
+        height: 56px;
+      }
+      .brand span {
+        font-family: 'Outfit', sans-serif;
+        font-weight: 700;
+        font-size: 42px;
+        letter-spacing: -0.02em;
+        background: linear-gradient(135deg, #c4b5fd, #fdba8c);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .tagline {
+        position: absolute;
+        left: 32px;
+        top: 162px;
+        margin: 0;
+        font-size: 17px;
+        font-weight: 600;
+      }
+      .crop {
+        position: absolute;
+        left: 272px;
+        top: 54px;
+        width: 138px;
+        height: 106px;
+        border: 1.5px dashed #ffffff;
+        border-radius: 3px;
+        background: rgba(124, 58, 237, 0.18);
+        display: flex;
+        align-items: flex-end;
+        gap: 9px;
+        padding: 0 14px 10px;
+        box-sizing: border-box;
+      }
+      .crop i {
+        flex: 1;
+        border-radius: 3px 3px 0 0;
+        background: linear-gradient(#ddd0ff, #a78bfa);
+      }
+      .label {
+        position: absolute;
+        left: 298px;
+        top: 170px;
+        padding: 3px 9px;
+        border-radius: 6px;
+        background: rgba(124, 58, 237, 0.95);
+        font-size: 11px;
+        font-weight: 500;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="brand">
+      <img src="../icons/icon-128.png" alt="" />
+      <span>Snippy</span>
+    </div>
+    <p class="tagline">Capture. Annotate. Done.</p>
+    <div class="crop">
+      <i style="height: 30%"></i><i style="height: 50%"></i><i style="height: 44%"></i
+      ><i style="height: 70%"></i><i style="height: 88%"></i>
+    </div>
+    <div class="label">960 × 540 px</div>
+  </body>
+</html>

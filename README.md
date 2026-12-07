@@ -151,6 +151,8 @@ the Snippy card to reload.
 | `editor.js` | Editor entry point: pointer and keyboard handling, module wiring |
 | `fonts/` | Self-hosted Inter + Outfit (no remote font requests) |
 | `icons/` | Toolbar/store icons |
+| `art/` | Painted spot art for the editor (logo, AI Lens, shortcuts, empty state) |
+| `tools/store-shots/` | Captures the store screenshots and promo tile (not shipped) |
 
 `editor.js` is loaded as `<script type="module">` and is the page's only entry
 point; everything else it needs it imports.
