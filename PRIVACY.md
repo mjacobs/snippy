@@ -1,6 +1,6 @@
 # Snippy — Privacy Policy
 
-_Last updated: 2026-12-06_
+_Last updated: 2026-12-07_
 
 Snippy is a browser screenshot and annotation tool. This policy explains exactly
 what happens to your data. The short version: **your screenshots stay on your
@@ -89,6 +89,8 @@ When — and only when — you click Upload:
   who can open the link is governed by that server, not by Snippy.
 - Snippy asks Chrome for permission to reach that one host when you save the
   setting, and gives it back when you clear or change the setting.
+- Clearing the setting or uninstalling Snippy does not delete images you
+  already uploaded. Delete those on your XBackBone instance.
 
 If you configure neither AI Lens nor Upload, Snippy makes **no external network
 requests at all.**
@@ -106,8 +108,8 @@ requests at all.**
 - **scripting** — inject the selection overlay into the current page.
 - **storage** — hold the captured image, preferences, and (if you set one up)
   your AI Lens key and Upload settings locally.
-- **clipboardWrite** — copy the annotated image or a saved file's path when
-  you ask for it.
+- **clipboardWrite** — copy the annotated image, a saved file's path, or the
+  link to an image you uploaded, when you ask for it.
 - **downloads** — save JPEGs to your own Downloads folder for Save + Path and
   the Quick Snip fallback, look up the saved file's path, and clean up expired
   Snippy-created temp files. (The plain Download button uses a regular browser

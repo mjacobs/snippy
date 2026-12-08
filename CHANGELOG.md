@@ -3,7 +3,7 @@
 Notable changes to Snippy. Versions follow `major.minor.patch`; the version in
 `manifest.json` is the source of truth.
 
-## Unreleased
+## 1.2.0 — 2026-12-07
 
 ### Added
 
